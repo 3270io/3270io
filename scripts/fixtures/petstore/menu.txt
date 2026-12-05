@@ -1,0 +1,24 @@
+ PET100                            MAIN MENU                          YYYY-MM-DD
+ STORE 0042 PAWS AND CLAWS PET STORE                  USER ADMIN    ROLE ADMIN  
+ ------------------------------------------------------------------------------ 
+ Select an option, or type its command on the command line.                     
+                                                                                
+   1  CUSTOMER ENQUIRY AND MAINTENANCE              CUST                        
+   2  STOCK CATALOGUE AND ENQUIRY                   STOCK                       
+   3  ORDER ENTRY - COUNTER SALES                   POS                         
+   4  ORDER ENQUIRY                                 ORDER                       
+   5  INVOICE ENQUIRY                               INV                         
+   6  PAYMENT ENTRY                                 PAY                         
+   7  BACK OFFICE AND ADMINISTRATION                ADMIN                       
+   8  REPORTS                                       RPT                         
+   9  TERMINAL AND MODEL INFORMATION                INFO                        
+  10  HELP AND COMMAND REFERENCE                    HELP                        
+                                                                                
+ Option  ===>                                                                   
+                                                                                
+                                                                                
+ ------------------------------------------------------------------------------ 
+ Signed on as ADMIN with role ADMIN. Type a menu option or a command.           
+ Command ===>                                                                   
+ PF1=Help PF3=Sign off PF9=Screen size PF13=Terminal info                       
+ MODEL 2 (24x80)  BUFFER DEFAULT 24x80  IBM-3279-2-E  Type HELP for commands    

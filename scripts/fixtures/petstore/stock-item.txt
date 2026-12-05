@@ -1,0 +1,24 @@
+ PET310                    STOCK ITEM AND ADJUSTMENT                  YYYY-MM-DD
+ STORE 0042 PAWS AND CLAWS PET STORE                  USER ADMIN    ROLE ADMIN  
+ ------------------------------------------------------------------------------ 
+ Item code . . . :  LIV-0001     Category  LIVE    On hand  3                   
+                                                                                
+ Description . . :  LABRADOR PUPPY (KC REG)                                     
+ Supplier  . . . :  MOORSIDE KENNELS                                            
+ Bin location  . :  A-01                                                        
+ Unit price  . . :  950.00                                                      
+ Unit cost . . . :  620.00                                                      
+ Reorder level . :  2                                                           
+                                                                                
+ ------------------------------------------------------------------------------ 
+ STOCK ADJUSTMENT      R=Receipt in  I=Issue out  A=Adjust count to             
+ Movement type . :                                                              
+ Quantity  . . . :                                                              
+ Reason  . . . . :                                                              
+ PF5 saves the item and applies any movement. Last goods in YYYY-MM-DD.         
+                                                                                
+ ------------------------------------------------------------------------------ 
+ Item LIV-0001. 3 on hand.                                                      
+ Command ===>                                                                   
+ PF1=Help PF3=Cancel PF5=Apply PF10=Prev PF11=Next PF12=Menu                    
+ MODEL 2 (24x80)  BUFFER DEFAULT 24x80  IBM-3279-2-E  Type HELP for commands    

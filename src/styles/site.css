@@ -399,9 +399,11 @@ a { color: inherit; text-decoration: none; }
 /* ==========================================================================
    6. Try it: the sample session
 
-   A model of 3270Connect's sample application on an 80×24 grid, set in the
-   3270 face. Columns are `ch` units of that face, so a cell is a cell: input
-   fields sit over their own cells and the status line shares the grid.
+   A model of 3270Web's pet store sample on an 80×24 grid, set in the 3270
+   face and drawn the way 3270Web draws it: its title bar and session tab, the
+   host's own colours, the operator information area and the keypad. Columns
+   are `ch` units of that face, so a cell is a cell: input fields sit over
+   their own cells and the status line shares the grid.
    ========================================================================== */
 
 .session {
@@ -423,39 +425,149 @@ a { color: inherit; text-decoration: none; }
 }
 .session-meta { margin-left: auto; font-size: var(--fs-label); color: var(--text-3); }
 
+/* The 3270 colours, as 3270Web sets them: the host's blue ink lifted so it
+   stays legible on a dark ground, the rest the terminal's own. Daylight takes
+   3270Web's light-theme set. */
+.session {
+  --t-blue: #5c7cff;
+  --t-red: #ff3b3b;
+  --t-pink: #ff77ff;
+  --t-green: #00ff00;
+  --t-turquoise: #00ffff;
+  --t-yellow: #ffff00;
+  --t-white: #ffffff;
+}
+html[data-theme='daylight'] .session {
+  --t-blue: #0b6fa4;
+  --t-red: #c0392b;
+  --t-pink: #9c3f86;
+  --t-green: #12805a;
+  --t-turquoise: #0f7f8f;
+  --t-yellow: #a16207;
+  --t-white: #2b3b35;
+}
+.c-blue { color: var(--t-blue); }
+.c-red { color: var(--t-red); }
+.c-pink { color: var(--t-pink); }
+.c-green { color: var(--t-green); }
+.c-turquoise { color: var(--t-turquoise); }
+.c-yellow { color: var(--t-yellow); }
+.c-white { color: var(--t-white); }
+
+/* 3270Web's title bar and session tab. */
+.tw-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 14px 8px 16px;
+  background: var(--surface-2);
+}
+.tw-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.tw-brand svg { color: var(--accent); }
+.tw-host {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.tw-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--accent);
+}
+.tw-rec[data-on='false'] { opacity: 0.5; }
+.tw-rec .dot.live { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+.tw-rec[data-on='false'] .dot.live { background: var(--text-3); box-shadow: none; }
+.tw-rec[data-on='false'] .dot.live::after { display: none; }
+.tw-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.tw-icon:hover { color: var(--accent); background: var(--accent-soft); }
+.tw-icon[aria-pressed='true'] { color: var(--accent); border-color: var(--line-strong); }
+@media (max-width: 560px) {
+  .tw-host, .tw-tabs .session-meta { display: none; }
+  .tw-rec { margin-left: auto; }
+}
+
+.tw-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.tw-tab {
+  margin: 0;
+  padding: 6px 12px 7px;
+  border: 1px solid var(--line-strong);
+  border-bottom: 2px solid var(--accent);
+  border-radius: var(--r-xs) var(--r-xs) 0 0;
+  background: var(--accent-soft);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--accent);
+}
+.tw-tabs .session-meta { padding-bottom: 8px; }
+
 .scr-scroll {
   container-type: inline-size;
   overflow-x: auto;
-  padding: 18px 20px 12px;
+  padding: 16px 18px 12px;
+}
+.tw-screen {
+  width: max-content;
+  min-width: 100%;
+  padding: 12px 14px 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
   background: var(--scr-bg, var(--bg-deep));
 }
 html[data-theme='daylight'] { --scr-bg: var(--surface-solid); }
 
 /* One cell is 0.54em wide in this face (measured), so 80 cells are 43.2em;
-   43.5 leaves a hair of slack for rounding. Fit them to the panel, but never
-   below 12px: on a phone the screen scrolls sideways rather than shrinking
+   46 leaves room for the frame's padding. Fit them to the panel, but never
+   below 11px: on a phone the screen scrolls sideways rather than shrinking
    past legibility. */
 .scr, .oia {
   width: 80ch;
   font-family: var(--font-3270);
-  font-size: clamp(12px, calc(100cqi / 43.5), 20px);
+  font-size: clamp(11px, calc(100cqi / 46), 19px);
   font-variant-ligatures: none;
 }
 .scr {
-  --scr-lh: 1.3em;
+  --scr-lh: 1.25em;
   position: relative;
   height: calc(24 * var(--scr-lh));
   line-height: var(--scr-lh);
-  color: var(--text-2);
   outline: none;
 }
 .scr-row { height: var(--scr-lh); white-space: pre; }
-html:not([data-theme='daylight']) .scr { text-shadow: 0 0 0.35em color-mix(in srgb, currentColor 28%, transparent); }
-
-.k-prot { color: var(--text-2); }
-.k-bright { color: var(--text); }
-.k-error { color: var(--danger); }
-.k-reverse { background: var(--info); color: var(--bg-deep); text-shadow: none; }
+html:not([data-theme='daylight']) .scr { text-shadow: 0 0 0.35em color-mix(in srgb, currentColor 22%, transparent); }
 
 .scr-field {
   position: absolute;
@@ -467,19 +579,22 @@ html:not([data-theme='daylight']) .scr { text-shadow: 0 0 0.35em color-mix(in sr
   font: inherit;
   line-height: inherit;
   letter-spacing: 0;
-  color: var(--accent);
-  caret-color: var(--accent);
+  caret-color: currentColor;
   caret-shape: block;
   text-shadow: inherit;
-  /* One underscore per cell, the way the field is defined on the host. */
-  background:
-    repeating-linear-gradient(90deg, var(--line-strong) 0 calc(1ch - 2px), transparent calc(1ch - 2px) 1ch)
-    0 calc(100% - 0.18em) / 100% 1px no-repeat;
+  background: none;
   outline: none;
 }
-.scr-field:focus { background-color: var(--accent-soft); }
-.scr-field:focus-visible { box-shadow: 0 0 0 1px var(--line-strong); }
-.scr-field[type='password'] { color: transparent; }
+/* Underscored across the whole field where the host's highlighting asks for
+   it; a field without it is invisible until the cursor is in it, as on a 3270. */
+.scr-field.u {
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.12em) / 100% 1px no-repeat;
+}
+.scr-field:focus {
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+}
+.scr-field[type='password'] { color: transparent; caret-color: var(--t-green); }
 .scr[data-locked='true'] .scr-field { cursor: wait; }
 
 .scr-closed {
@@ -497,48 +612,65 @@ html:not([data-theme='daylight']) .scr { text-shadow: 0 0 0.35em color-mix(in sr
 }
 .scr-closed p { margin: 0; }
 
-/* The operator information area — the status line under every 3270 screen. */
+/* The operator information area, in 3270Web's segments. */
 .oia {
   display: flex;
-  align-items: center;
-  gap: 2ch;
-  margin-top: 6px;
-  padding-top: 6px;
+  align-items: stretch;
+  margin: 8px -14px 0;
+  width: auto;
   border-top: 1px solid var(--line);
+  background: var(--surface-3);
+  border-radius: 0 0 var(--r-md) var(--r-md);
   color: var(--text-3);
-  line-height: 1.3;
+  font-size: clamp(10px, calc(100cqi / 62), 14px);
+  line-height: 1;
+  letter-spacing: 0.06em;
 }
-.oia-box { padding: 0 0.25ch; border: 1px solid currentColor; line-height: 1.1; }
-.oia-status.warn { color: var(--warn); }
-.oia-pos { margin-left: auto; }
+.oia-seg { padding: 7px 12px; border-left: 1px solid var(--line); white-space: nowrap; }
+.oia-seg:first-child { border-left: 0; }
+.oia-seg b { font-weight: 700; color: var(--accent); }
+.oia-ready { min-width: 5ch; font-weight: 700; color: var(--accent); }
+.oia-ind { min-width: 10ch; }
+.oia-ind.warn { color: var(--warn); }
+.oia-spacer { flex: 1; }
 
-.pfbar {
+/* The keypad: the keys this screen answers to, labelled as 3270Web labels them. */
+.keypad {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  padding: 12px 20px 16px;
-  border-top: 1px solid var(--line);
+  gap: 6px;
+  padding: 2px 18px 4px;
 }
-.pfkey {
+.key {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px;
+  flex: 1 1 44px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 72px;
+  min-height: 40px;
+  padding: 4px 8px;
   border: 1px solid var(--line);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-xs);
   background: var(--surface-2);
-  color: var(--text);
-  font-size: var(--fs-body-sm);
+  color: var(--accent);
+  font-size: var(--fs-label);
   font-weight: 500;
+  line-height: 1.2;
   cursor: pointer;
   transition: border-color var(--dur-1) var(--ease), background var(--dur-1) var(--ease);
 }
-.pfkey kbd { font-family: var(--font-3270); font-size: 1.05rem; color: var(--accent); }
-.pfkey:hover:not(:disabled) { border-color: var(--line-strong); background: var(--accent-soft); }
-.pfkey:disabled { opacity: 0.45; cursor: not-allowed; }
-.pfbar-hint { margin-left: auto; font-size: var(--fs-small); color: var(--text-3); }
+.key small { font-size: 0.625rem; color: var(--text-3); }
+.key-enter { flex-basis: 60px; max-width: 96px; border-color: var(--line-strong); }
+.key:hover:not(:disabled) { border-color: var(--line-strong); background: var(--accent-soft); }
+.key:disabled { opacity: 0.45; cursor: not-allowed; }
+.tw-hint {
+  margin: 0;
+  padding: 8px 18px 16px;
+  font-size: var(--fs-small);
+  color: var(--text-3);
+}
+.tw-hint b { font-family: var(--font-mono); font-weight: 600; color: var(--text-2); }
 
 .wf {
   flex: 1;

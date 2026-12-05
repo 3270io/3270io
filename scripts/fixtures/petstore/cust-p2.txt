@@ -1,0 +1,24 @@
+ PET200                         CUSTOMER ENQUIRY                      YYYY-MM-DD
+ STORE 0042 PAWS AND CLAWS PET STORE                  USER ADMIN    ROLE ADMIN  
+ ------------------------------------------------------------------------------ 
+ Position to                        S=Open  D=Close account  I=Invoices         
+ A  ACCT   NAME                TOWN            TIER    STATUS  BALANCE          
+    C0012  LAMBERT, C          RIPON           BRONZE  ACTIVE         0.00      
+    C0013  MORRISON, E         OTLEY           SILVER  ACTIVE       224.39      
+    C0014  NAYLOR, G           KEIGHLEY        BRONZE  CLOSED         0.00      
+    C0015  O'DONNELL, F        SELBY           BRONZE  ACTIVE         0.00      
+    C0016  PATEL, H            ROTHERHAM       GOLD    ACTIVE         0.00      
+    C0017  QUINN, B            BARNSLEY        BRONZE  ACTIVE         0.00      
+    C0018  RASHID, Y           DEWSBURY        SILVER  ACTIVE         0.00      
+    C0019  SUTCLIFFE, A        PONTEFRACT      BRONZE  ACTIVE         0.00      
+    C0020  THWAITE, J          SCARBOROUGH     SILVER  ACTIVE       341.97      
+    C0021  UNWIN, R            WHITBY          BRONZE  ACTIVE         0.00      
+    C0022  VARLEY, S           ILKLEY          GOLD    ACTIVE       508.74      
+    C0023  WHITTAKER, D        MALTON          BRONZE  ACTIVE         0.00      
+    C0024  YEADON, M           THIRSK          SILVER  ACTIVE         0.00      
+ Showing 12 to 24 of 24 accounts. PF7 back, PF8 forward.                        
+ ------------------------------------------------------------------------------ 
+ Bottom of list. 24 entries.                                                    
+ Command ===>                                                                   
+ PF1=Help PF3=Menu PF5=Add PF7=Back PF8=Forward PF12=Menu                       
+ MODEL 2 (24x80)  BUFFER DEFAULT 24x80  IBM-3279-2-E  Type HELP for commands    

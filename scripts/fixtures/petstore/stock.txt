@@ -1,0 +1,24 @@
+ PET300                         STOCK CATALOGUE                       YYYY-MM-DD
+ STORE 0042 PAWS AND CLAWS PET STORE                  USER ADMIN    ROLE ADMIN  
+ ------------------------------------------------------------------------------ 
+ Position to                        S=Open  O=Add to an order                   
+ A  SKU       DESCRIPTION                 CAT   QTY    RORD  PRICE      VALUE   
+    LIV-0001  LABRADOR PUPPY (KC REG)     LIVE      3     2     950.00  2,850.00
+    LIV-0002  PERSIAN KITTEN              LIVE      4     2     780.00  3,120.00
+    LIV-0003  BUDGERIGAR (ASSORTED)       LIVE     18     8      35.00    630.00
+    LIV-0004  COCKATIEL                   LIVE      6     4     125.00    750.00
+    LIV-0005  GOLDFISH (COMMON)           LIVE    140    60       3.50    490.00
+    LIV-0006  KOI CARP 15CM               LIVE     12    10      85.00  1,020.00
+    LIV-0007  SYRIAN HAMSTER              LIVE      9     6      18.00    162.00
+    LIV-0008  GUINEA PIG (PAIR)           LIVE      5     4      55.00    275.00
+    LIV-0009  NETHERLAND DWARF RABBIT     LIVE      2     4      48.00     96.00
+    LIV-0010  BEARDED DRAGON JUVENILE     LIVE      3     2     165.00    495.00
+    LIV-0011  CORN SNAKE                  LIVE      1     2     140.00    140.00
+    LIV-0012  AFRICAN GREY PARROT         LIVE      1     1   1,400.00  1,400.00
+    FOD-0001  COMPLETE DOG FOOD 12KG      FOOD     64    24      34.50  2,208.00
+ Showing 1 to 13 of 36 stock lines. PF7 back, PF8 forward.                      
+ ------------------------------------------------------------------------------ 
+ STOCK CATALOGUE AND ENQUIRY. Command STOCK reaches this screen from anywhere.  
+ Command ===>                                                                   
+ PF1=Help PF3=Menu PF6=Reorder report PF7=Back PF8=Forward PF12=Menu            
+ MODEL 2 (24x80)  BUFFER DEFAULT 24x80  IBM-3279-2-E  Type HELP for commands    

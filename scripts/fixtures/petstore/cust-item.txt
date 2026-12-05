@@ -1,0 +1,24 @@
+ PET210                       CUSTOMER MAINTENANCE                    YYYY-MM-DD
+ STORE 0042 PAWS AND CLAWS PET STORE                  USER ADMIN    ROLE ADMIN  
+ ------------------------------------------------------------------------------ 
+ Account . . . . :  C0001      Opened  YYYY-MM-DD                               
+                                                                                
+ Name  . . . . . :  ARMITAGE, R                                                 
+ Town  . . . . . :  HARROGATE                                                   
+ Postcode  . . . :  HG1 4AP                                                     
+ Telephone . . . :  01423 550118                                                
+ Email . . . . . :  R.ARMITAGE@EXAMPLE.TEST                                     
+ Tier  . . . . . :  GOLD       BRONZE, SILVER or GOLD                           
+ Status  . . . . :  ACTIVE     ACTIVE, HOLD or CLOSED                           
+ Notes . . . . . :  BREEDER - TRADE PRICING AGREED                              
+                                                                                
+ ------------------------------------------------------------------------------ 
+ Orders 1    Invoices 1    Outstanding GBP 0.00                                 
+ PF5 saves. PF6 lists invoices. PF10 and PF11 step through accounts.            
+                                                                                
+                                                                                
+ ------------------------------------------------------------------------------ 
+ Account C0001 ARMITAGE, R.                                                     
+ Command ===>                                                                   
+ PF1=Help PF3=Cancel PF5=Save PF6=Invoices PF10=Prev PF11=Next PF12=Menu        
+ MODEL 2 (24x80)  BUFFER DEFAULT 24x80  IBM-3279-2-E  Type HELP for commands    
