@@ -253,6 +253,7 @@ export function TrySession() {
   const screen = useRef<HTMLDivElement>(null)
   const inputs = useRef<Partial<Record<FieldName, HTMLInputElement | null>>>({})
   const list = useRef<HTMLOListElement>(null)
+  const pending = useRef<number | undefined>(undefined)
 
   const cells = useMemo(() => grid(app, typed), [app, typed])
 
@@ -276,8 +277,9 @@ export function TrySession() {
       const added = stepsFor(app, key, typed, after)
       setLocked(true)
 
-      window.setTimeout(
+      pending.current = window.setTimeout(
         () => {
+          pending.current = undefined
           setFreshFrom(steps.length)
           setSteps((current) => [...current, ...added])
           setApp(after)
@@ -307,6 +309,8 @@ export function TrySession() {
   )
 
   const onKey = (event: KeyboardEvent) => {
+    // A button inside the screen (Reconnect) keeps its own Enter.
+    if (event.target instanceof HTMLButtonElement) return
     if (event.key === "Enter") {
       event.preventDefault()
       aid("enter")
@@ -325,6 +329,10 @@ export function TrySession() {
   }
 
   const reset = () => {
+    // A submission still in flight belongs to the recording being discarded.
+    window.clearTimeout(pending.current)
+    pending.current = undefined
+    setLocked(false)
     setApp(INITIAL)
     setTyped({ ...EMPTY })
     setSteps(OPENING_STEPS)
