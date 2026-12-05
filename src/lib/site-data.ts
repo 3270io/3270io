@@ -1,4 +1,3 @@
-import facts from "./product-facts.json"
 import consoleOverview from "@/assets/shots/connect/console-overview.webp"
 import consoleCharts from "@/assets/shots/connect/charts.webp"
 import consoleProcesses from "@/assets/shots/connect/process-table.webp"
@@ -49,6 +48,94 @@ export interface Product {
 }
 
 export const products: Product[] = [
+  {
+    id: "3270Web",
+    tagline: "Browser terminal that maps your application",
+    summary:
+      "A 3270 terminal in the browser, with nothing to install on the desk. AI auto-navigation explores the host and maps every screen, so the application can be driven in plain English and its screen coverage becomes a load profile for 3270Connect.",
+    docsUrl: "https://3270web.3270.io",
+    githubUrl: "https://github.com/3270io/3270Web",
+    pillars: [
+      {
+        title: "Terminal",
+        points: [
+          "Enterprise 3270 sessions in a browser tab — nothing to install on the desktop",
+          "Virtual keyboard, print screen, detailed logging, and full model/size/TLS control",
+          "Works on a tablet — the keys a screen ends with within a thumb's reach, and a tap that places the cursor",
+          "Hardened by default: CSP, origin checks, CSRF and token-guarded REST",
+        ],
+      },
+      {
+        title: "Discover",
+        points: [
+          "AI auto-navigation drives the host itself and maps every screen and transition",
+          "Each screen annotated with its business purpose, fields and named business functions",
+          "Mind-map compare diffs host divergence across environments",
+          "Screen snapshots diffed row by row, so a flow can be checked against the screen it used to land on",
+        ],
+      },
+      {
+        title: "Operate & record",
+        points: [
+          "Run business functions by prompt — approval per action, or hands-free Auto Mode",
+          "Your choice of AI: Copilot, Claude, OpenAI, Google AI, or self-hosted Ollama",
+          "Full application screen coverage captured as it explores",
+          "Exports 3270Connect workflow JSON for performance and volume testing",
+          "Model Context Protocol server, so Claude Desktop can drive a session directly",
+        ],
+      },
+    ],
+    hero: {
+      src: webSession,
+      width: 2020, height: 1374,
+      srcSet: `${webSessionSmall} 640w, ${webSessionMedium} 1024w, ${webSession} 2020w`,
+      alt: "3270Web browser terminal showing a connected 3270 session under a single menu bar",
+      caption: "A live 3270 session in the browser — session, terminal and automation controls in one menu bar",
+    },
+    shots: [
+      {
+        src: webSession,
+      width: 2020, height: 1374,
+      srcSet: `${webSessionSmall} 640w, ${webSessionMedium} 1024w, ${webSession} 2020w`,
+        alt: "3270Web browser terminal showing a connected 3270 session under a single menu bar",
+        caption: "A live 3270 session in the browser — session, terminal and automation controls in one menu bar",
+      },
+      {
+        src: webAiChat,
+      width: 760, height: 1440,
+      srcSet: `${webAiChatSmall} 640w, ${webAiChat} 760w`,
+        alt: "3270Web AI Chat side panel with suggested prompts",
+        caption: "AI Chat — explain a screen, run chaos discovery, or ask for a business overview, on the AI provider of your choice",
+      },
+      {
+        src: webAiProvider,
+      width: 984, height: 1064,
+      srcSet: `${webAiProviderSmall} 640w, ${webAiProvider} 984w`,
+        alt: "3270Web AI provider dialog with Claude selected",
+        caption: "Bring your own AI — GitHub Copilot, Claude, OpenAI, Google AI, Ollama, or any OpenAI-compatible endpoint",
+      },
+      {
+        src: webConnect,
+      width: 1984, height: 572,
+      srcSet: `${webConnectSmall} 640w, ${webConnectMedium} 1024w, ${webConnect} 1984w`,
+        alt: "3270Web connect screen with hostname field",
+        caption: "Connect to any TN3270 host, or start a bundled sample app",
+      },
+      {
+        src: webSampleApp,
+      width: 1752, height: 1050,
+      srcSet: `${webSampleAppSmall} 640w, ${webSampleAppMedium} 1024w, ${webSampleApp} 1752w`,
+        alt: "3270Web running the bundled sample 3270 application",
+        caption: "Bundled sample applications for testing without a mainframe",
+      },
+    ],
+    meta: [
+      { label: "Language", value: "Go" },
+      { label: "Ships as", value: "Docker · EXE · Binary" },
+      { label: "Interfaces", value: "Browser · Embed · REST · AI Chat · MCP" },
+      { label: "AI providers", value: "Copilot · Claude · OpenAI · Google · Ollama" },
+    ],
+  },
   {
     id: "3270Connect",
     tagline: "Automation, load and observability",
@@ -148,95 +235,7 @@ export const products: Product[] = [
     meta: [
       { label: "Language", value: "Go" },
       { label: "Interfaces", value: "CLI · API · Console · MCP" },
-      { label: "Runtime deps", value: "None" },
-    ],
-  },
-  {
-    id: "3270Web",
-    tagline: "Enterprise 3270 terminal that maps your application",
-    summary:
-      "An enterprise-grade 3270 terminal in the browser — no emulator install, no thick client. AI auto-navigation explores the host and maps every screen, so the application becomes addressable in plain English and its full screen coverage becomes a load profile for 3270Connect. Bring your own AI: GitHub Copilot, Claude, OpenAI, Google AI, or a model running on your own hardware.",
-    docsUrl: "https://3270web.3270.io",
-    githubUrl: "https://github.com/3270io/3270Web",
-    pillars: [
-      {
-        title: "Terminal",
-        points: [
-          "Enterprise 3270 sessions in a browser tab — nothing to install on the desktop",
-          "Virtual keyboard, print screen, detailed logging, and full model/size/TLS control",
-          "Works on a tablet — the keys a screen ends with within a thumb's reach, and a tap that places the cursor",
-          "Hardened by default: CSP, origin checks, CSRF and token-guarded REST",
-        ],
-      },
-      {
-        title: "Discover",
-        points: [
-          "AI auto-navigation drives the host itself and maps every screen and transition",
-          "Each screen annotated with its business purpose, fields and named business functions",
-          "Mind-map compare diffs host divergence across environments",
-          "Screen snapshots diffed row by row, so a flow can be checked against the screen it used to land on",
-        ],
-      },
-      {
-        title: "Operate & record",
-        points: [
-          "Run business functions by prompt — approval per action, or hands-free Auto Mode",
-          "Your choice of AI: Copilot, Claude, OpenAI, Google AI, or self-hosted Ollama",
-          "Full application screen coverage captured as it explores",
-          "Exports 3270Connect workflow JSON for performance and volume testing",
-          "Model Context Protocol server, so Claude Desktop can drive a session directly",
-        ],
-      },
-    ],
-    hero: {
-      src: webSession,
-      width: 2020, height: 1374,
-      srcSet: `${webSessionSmall} 640w, ${webSessionMedium} 1024w, ${webSession} 2020w`,
-      alt: "3270Web browser terminal showing a connected 3270 session under a single menu bar",
-      caption: "A live 3270 session in the browser — session, terminal and automation controls in one menu bar",
-    },
-    shots: [
-      {
-        src: webSession,
-      width: 2020, height: 1374,
-      srcSet: `${webSessionSmall} 640w, ${webSessionMedium} 1024w, ${webSession} 2020w`,
-        alt: "3270Web browser terminal showing a connected 3270 session under a single menu bar",
-        caption: "A live 3270 session in the browser — session, terminal and automation controls in one menu bar",
-      },
-      {
-        src: webAiChat,
-      width: 760, height: 1440,
-      srcSet: `${webAiChatSmall} 640w, ${webAiChat} 760w`,
-        alt: "3270Web AI Chat side panel with suggested prompts",
-        caption: "AI Chat — explain a screen, run chaos discovery, or ask for a business overview, on the AI provider of your choice",
-      },
-      {
-        src: webAiProvider,
-      width: 984, height: 1064,
-      srcSet: `${webAiProviderSmall} 640w, ${webAiProvider} 984w`,
-        alt: "3270Web AI provider dialog with Claude selected",
-        caption: "Bring your own AI — GitHub Copilot, Claude, OpenAI, Google AI, Ollama, or any OpenAI-compatible endpoint",
-      },
-      {
-        src: webConnect,
-      width: 1984, height: 572,
-      srcSet: `${webConnectSmall} 640w, ${webConnectMedium} 1024w, ${webConnect} 1984w`,
-        alt: "3270Web connect screen with hostname field",
-        caption: "Connect to any TN3270 host, or start a bundled sample app",
-      },
-      {
-        src: webSampleApp,
-      width: 1752, height: 1050,
-      srcSet: `${webSampleAppSmall} 640w, ${webSampleAppMedium} 1024w, ${webSampleApp} 1752w`,
-        alt: "3270Web running the bundled sample 3270 application",
-        caption: "Bundled sample applications for testing without a mainframe",
-      },
-    ],
-    meta: [
-      { label: "Language", value: "Go" },
-      { label: "Ships as", value: "Docker · EXE · Binary" },
-      { label: "Interfaces", value: "Browser · Embed · REST · AI Chat · MCP" },
-      { label: "AI providers", value: "Copilot · Claude · OpenAI · Google · Ollama" },
+      { label: "Terminal engine", value: "s3270, bundled" },
     ],
   },
 ]
@@ -442,77 +441,44 @@ export const pipeline: PipelineStep[] = [
 
 export interface LaunchCard {
   id: ProductId
-  startHere: string
+  /** What one command gets you, in a sentence. */
   body: string
-  links: { label: string; href: string; kind: "primary" | "line" | "ghost" }[]
+  command: string
+  /** The step after the command, and what it needs first. */
+  then: string
+  needs: string
+  script: string
+  links: { label: string; href: string; kind: "primary" | "line" }[]
 }
 
-/** The point of this site: get people into the right project quickly.
- *  Everything past these links lives in each project's own documentation. */
+/** The point of this site: get people running one of the projects. Each
+ *  command is the installer's own documented non-interactive form; both
+ *  installers also take --dry-run to show the plan and change nothing. */
 export const launchCards: LaunchCard[] = [
   {
     id: "3270Web",
-    startHere: "Start here if you want to see a host",
-    body: "Run it, open a browser, connect to a TN3270 host — or start a bundled sample app and explore with no mainframe at all.",
+    body: "The browser terminal, with the bundled sample applications, so there is something to connect to on day one.",
+    command: "curl -fsSL https://3270web.3270.io/install.sh | bash -s -- --method docker --yes",
+    then: "Open http://localhost:3270 and choose Try the sample terminal.",
+    needs: "Needs Docker. Binds to localhost only.",
+    script: "https://3270web.3270.io/install.sh",
     links: [
       { label: "Documentation", href: "https://3270web.3270.io", kind: "primary" },
       { label: "GitHub", href: "https://github.com/3270io/3270Web", kind: "line" },
-      {
-        label: "Container image",
-        href: "https://github.com/3270io/3270Web/pkgs/container/3270web",
-        kind: "ghost",
-      },
     ],
   },
   {
     id: "3270Connect",
-    startHere: "Start here if you want to automate",
-    body: "Point the binary at a workflow file to replay a session — then add concurrency when it needs to become a load test in CI.",
+    body: "The lab: a sample TN3270 host, the browser terminal and the operations console, wired together and safe to load-test.",
+    command: "curl -fsSL https://3270connect.3270.io/install.sh | bash -s -- --method lab --yes",
+    then: "Open the console at http://localhost:9200/dashboard and start a run.",
+    needs: "Needs Docker with Compose. Binds to localhost only.",
+    script: "https://3270connect.3270.io/install.sh",
     links: [
       { label: "Documentation", href: "https://3270connect.3270.io", kind: "primary" },
       { label: "GitHub", href: "https://github.com/3270io/3270Connect", kind: "line" },
-      {
-        label: "Releases",
-        href: "https://github.com/3270io/3270Connect/releases",
-        kind: "ghost",
-      },
     ],
   },
-]
-
-export const heroStats = [
-  { value: "2", label: "Products", note: "Each useful on its own" },
-  { value: "OSS", label: "Licence", note: `${facts["3270Connect"].licence} · ${facts["3270Web"].licence}` },
-  { value: "Go", label: "Built in", note: "Single static binary" },
-  { value: "0", label: "Runtime deps", note: "Console served from the binary" },
-]
-
-/**
- * The hero's live sequence. It runs the full arc — 3270Web discovering an
- * application and being driven in English, then 3270Connect taking the workflow
- * that fell out of it to load — so the panel doesn't read as a 3270Connect
- * advert with 3270Web as its recorder. `cmd` marks a line as a command prompt.
- *
- * The MCP line sits between the two halves on purpose: it is the same arc,
- * driven from somewhere other than the browser, rather than a third product.
- */
-export const bootLines: {
-  text: string
-  tag?: string
-  tone?: "ok" | "info"
-  cmd?: boolean
-}[] = [
-  { text: "3270Web ▸ mvs.example.com:992", cmd: true },
-  { text: "TN3270E negotiated · model 4 · 43x80", tag: "OK", tone: "ok" },
-  { text: "AI auto-navigation exploring the host", tag: "LIVE", tone: "info" },
-  { text: "34 screens mapped · 7 business functions", tag: "OK", tone: "ok" },
-  { text: '"look up account 1234" → 6 steps', tag: "OK", tone: "ok" },
-  { text: "MCP · driving the same session from Claude Desktop", tag: "LIVE", tone: "info" },
-  { text: "workflow.json exported · full coverage", tag: "OK", tone: "ok" },
-  { text: "3270Connect -config workflow.json -concurrent 25", cmd: true },
-  { text: "workers ramping 0 → 25", tag: "LIVE", tone: "info" },
-  { text: "2,313 workflows completed · 97.1% success", tag: "OK", tone: "ok" },
-  { text: "p95 1.8s · p99 4.2s over 500 workflows", tag: "OK", tone: "ok" },
 ]
 
 export const practicalGuides: { title: string; description: string; href: string; product: ProductId }[] = [

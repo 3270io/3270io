@@ -6,7 +6,7 @@ export function Guides() {
   return (
     <section className="section" id="guides">
       <div className="shell">
-        <SectionHead eyebrow="Practical guides" title="From your first session to a repeatable test"
+        <SectionHead title="From your first session to a repeatable test"
           lede="Choose a terminal, record a flow, or plan a test. Each guide lives with the product it uses." />
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {practicalGuides.map(guide => (

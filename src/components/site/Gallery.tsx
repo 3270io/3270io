@@ -1,5 +1,5 @@
 import { CaretLeft, CaretRight, X } from "@phosphor-icons/react"
-import { useCallback, useEffect } from "react"
+import { useCallback, useEffect, useRef } from "react"
 import { products, type ProductId } from "@/lib/site-data"
 
 interface GalleryProps {
@@ -11,13 +11,14 @@ interface GalleryProps {
 
 /**
  * Screenshot lightbox. Hand-rolled rather than pulled from a dialog library:
- * it needs nothing but a backdrop, arrow keys and a focus trap of one button,
- * and staying dependency-free keeps the page weight honest.
+ * it needs nothing but a backdrop, arrow keys and a focus trap, and staying
+ * dependency-free keeps the page weight honest.
  */
 export function Gallery({ product, index, onIndexChange, onClose }: GalleryProps) {
   const entry = products.find((item) => item.id === product)
   const shots = entry?.shots ?? []
   const count = shots.length
+  const dialog = useRef<HTMLDivElement>(null)
 
   const step = useCallback(
     (delta: number) => {
@@ -34,6 +35,18 @@ export function Gallery({ product, index, onIndexChange, onClose }: GalleryProps
       if (event.key === "Escape") onClose()
       if (event.key === "ArrowRight") step(1)
       if (event.key === "ArrowLeft") step(-1)
+      if (event.key !== "Tab" || !dialog.current) return
+      // Keep Tab inside the dialog: wrap from the last button to the first.
+      const items = dialog.current.querySelectorAll<HTMLElement>("button")
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
 
     const previousOverflow = document.body.style.overflow
@@ -46,12 +59,24 @@ export function Gallery({ product, index, onIndexChange, onClose }: GalleryProps
     }
   }, [product, onClose, step])
 
+  // Hand focus back to whatever opened the gallery when it closes. Captured
+  // during render, because the close button's autoFocus has moved focus by
+  // the time an effect runs.
+  const opener = useRef<HTMLElement | null>(null)
+  if (product && !opener.current) opener.current = document.activeElement as HTMLElement | null
+  useEffect(() => {
+    if (product) return
+    opener.current?.focus()
+    opener.current = null
+  }, [product])
+
   if (!product || !entry || count === 0) return null
 
   const shot = shots[Math.min(index, count - 1)]
 
   return (
     <div
+      ref={dialog}
       className="fixed inset-0 z-50 flex flex-col"
       role="dialog"
       aria-modal="true"
@@ -63,7 +88,7 @@ export function Gallery({ product, index, onIndexChange, onClose }: GalleryProps
         style={{ borderBottom: "1px solid var(--line)" }}
       >
         <span className="mono text-[0.8rem] font-semibold text-[var(--text)]">{entry.id}</span>
-        <span className="num text-[0.72rem] text-[var(--text-3)]">
+        <span className="num text-[0.75rem] text-[var(--text-3)]">
           {index + 1} / {count}
         </span>
         <button
@@ -81,9 +106,10 @@ export function Gallery({ product, index, onIndexChange, onClose }: GalleryProps
         <img
           key={shot.src}
           src={shot.src}
-                          width={shot.width} height={shot.height}
-                          srcSet={shot.srcSet}
-                          sizes="100vw"
+          width={shot.width}
+          height={shot.height}
+          srcSet={shot.srcSet}
+          sizes="100vw"
           alt={shot.alt}
           className="max-h-full max-w-full rounded-[var(--r-md)] object-contain"
           style={{ border: "1px solid var(--line)", boxShadow: "var(--shadow-3)" }}

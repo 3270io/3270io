@@ -1,7 +1,6 @@
 import { pipeline } from "@/lib/site-data"
 import { DataIcon } from "./icons"
 import { ProductMark } from "./Logo"
-import { Reveal } from "./Reveal"
 import { SectionHead } from "./SectionHead"
 
 function Arrow() {
@@ -25,30 +24,16 @@ export function Pipeline() {
     <section className="section" id="pipeline">
       <div className="shell">
         <SectionHead
-          eyebrow="Used together"
-          title="Record once. Replay everywhere."
+          title="How the two fit together"
           lede="Neither product needs the other, but this is what they do as a pair: a session you click through — or that AI maps for you — becomes a file you can commit, review and run on every build, and the same file drives a thousand parallel sessions when you need a load profile."
         />
 
         <div className="mt-12 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)]">
           {pipeline.map((step, index) => (
             <div key={step.kicker} className="contents">
-              <Reveal delay={index * 80} className="h-full">
+              <div className="h-full">
                 <article className="panel h-full p-6">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="eyebrow">{step.kicker}</span>
-                    <span
-                      className="mono text-[0.62rem] tracking-[0.1em]"
-                      style={{ color: "var(--accent)" }}
-                    >
-                      {step.tool}
-                    </span>
-                  </div>
-
-                  {/* Step icon on the left, the owning product's mark on the
-                      right. The mark lives here rather than beside the tool
-                      name above, where it squeezed the kicker onto two lines
-                      and knocked the card titles out of alignment. */}
+                  <span className="label">{step.kicker}</span>
                   <span className="mt-5 flex items-center justify-between">
                     <span
                       className="grid size-10 place-items-center rounded-[var(--r-sm)]"
@@ -60,7 +45,10 @@ export function Pipeline() {
                     >
                       <DataIcon name={step.icon} size={20} />
                     </span>
-                    <ProductMark product={step.tool} size={26} />
+                    <span className="flex items-center gap-2 text-[0.8125rem] text-[var(--text-2)]">
+                      <ProductMark product={step.tool} size={22} />
+                      {step.tool}
+                    </span>
                   </span>
 
                   <h3 className="h3 mt-4">{step.title}</h3>
@@ -72,7 +60,7 @@ export function Pipeline() {
                     {step.guide.label} <span aria-hidden="true">↗</span>
                   </a>
                 </article>
-              </Reveal>
+              </div>
               {index < pipeline.length - 1 ? <Arrow /> : null}
             </div>
           ))}

@@ -173,3 +173,12 @@ source, which is MIT licensed (see `LICENSE`).
 Build-time dependencies (Vite, TypeScript, Tailwind, ESLint and their
 transitive packages) are not bundled into the published site and are not
 listed here.
+
+## Fonts
+
+The page serves its own type from `public/fonts/` rather than from a font
+CDN, so each face's licence ships beside it:
+
+- **Inter**: SIL Open Font License 1.1, `public/fonts/Inter-OFL.txt`. <https://github.com/rsms/inter>
+- **JetBrains Mono**: SIL Open Font License 1.1, `public/fonts/JetBrainsMono-OFL.txt`. <https://github.com/JetBrains/JetBrainsMono>
+- **3270**, the terminal face of the sample session: `public/fonts/3270-LICENSE.txt`. <https://github.com/rbanffy/3270font>
