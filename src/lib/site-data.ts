@@ -104,8 +104,8 @@ export const products: Product[] = [
         src: webAiChat,
       width: 760, height: 1440,
       srcSet: `${webAiChatSmall} 640w, ${webAiChat} 760w`,
-        alt: "3270Web AI Chat side panel with suggested prompts",
-        caption: "AI Chat — explain a screen, run chaos discovery, or ask for a business overview, on the AI provider of your choice",
+        alt: "3270Web AI Chat side panel offering GitHub Copilot sign-in, an API key or a local model",
+        caption: "AI Chat — explain a screen, run an exploration, or ask for a business overview, on the AI provider of your choice",
       },
       {
         src: webAiProvider,
