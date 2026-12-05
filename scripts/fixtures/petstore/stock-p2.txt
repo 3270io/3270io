@@ -1,0 +1,24 @@
+ PET300                         STOCK CATALOGUE                       YYYY-MM-DD
+ STORE 0042 PAWS AND CLAWS PET STORE                  USER ADMIN    ROLE ADMIN  
+ ------------------------------------------------------------------------------ 
+ Position to                        S=Open  O=Add to an order                   
+ A  SKU       DESCRIPTION                 CAT   QTY    RORD  PRICE      VALUE   
+    FOD-0002  SENIOR DOG FOOD 12KG        FOOD     31    20      36.95  1,145.45
+    FOD-0003  CAT FOOD PREMIUM 4KG        FOOD     88    30      18.99  1,671.12
+    FOD-0004  KITTEN MILK REPLACER 250G   FOOD     14    12       8.99    125.86
+    FOD-0005  WILD BIRD SEED 5KG          FOOD    120    40      12.50  1,500.00
+    FOD-0006  TROPICAL FISH FLAKES 250G   FOOD     47    20       7.99    375.53
+    FOD-0007  MEADOW HAY BALE 10KG        FOOD     22    25      11.50    253.00
+    FOD-0008  RABBIT NUGGETS 3KG          FOOD     38    18      10.75    408.50
+    ACC-0001  LEATHER DOG LEAD 1.2M       ACCS     42    15      16.50    693.00
+    ACC-0002  PADDED DOG HARNESS L        ACCS     17    10      24.50    416.50
+    ACC-0003  CAT LITTER TRAY HOODED      ACCS     26    12      21.99    571.74
+    ACC-0004  BIRD CAGE LARGE FLIGHT      ACCS      4     3     129.00    516.00
+    ACC-0005  AQUARIUM 60L WITH LID       ACCS      7     5      89.99    629.93
+    ACC-0006  AQUARIUM FILTER 400LPH      ACCS     19    10      27.99    531.81
+ Showing 14 to 26 of 36 stock lines. PF7 back, PF8 forward.                     
+ ------------------------------------------------------------------------------ 
+ Showing 14 to 26 of 36.                                                        
+ Command ===>                                                                   
+ PF1=Help PF3=Menu PF6=Reorder report PF7=Back PF8=Forward PF12=Menu            
+ MODEL 2 (24x80)  BUFFER DEFAULT 24x80  IBM-3279-2-E  Type HELP for commands    

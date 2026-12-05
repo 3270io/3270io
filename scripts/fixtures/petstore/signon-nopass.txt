@@ -1,0 +1,24 @@
+ PET010                                                               YYYY-MM-DD
+                                                                                
+                            PAWS AND CLAWS PET STORE                            
+                         RETAIL AND BACK OFFICE SYSTEM                          
+                                                                                
+ ------------------------------------------------------------------------------ 
+                                                                                
+ Store . . . . . :  0042  PAWS AND CLAWS PET STORE                              
+ Region  . . . . :  NORTH   OPEN 08:30 TO 18:00                                 
+                                                                                
+ User id . . . . :  ADMIN                                                       
+ Password  . . . :                                                              
+                                                                                
+ Sign on as ADMIN / ADMIN for the back office, or any user id for the counter.  
+ Every screen has a command line. HELP lists the commands once you are in.      
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+ A password is required. Any password is accepted on this sample.               
+                                                                                
+ Enter=Sign on   PF3=Disconnect                                                 
+ MODEL 2 (24x80)  BUFFER DEFAULT 24x80  IBM-3279-2-E  Type HELP for commands    

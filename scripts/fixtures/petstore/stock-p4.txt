@@ -1,0 +1,24 @@
+ PET300                         STOCK CATALOGUE                       YYYY-MM-DD
+ STORE 0042 PAWS AND CLAWS PET STORE                  USER ADMIN    ROLE ADMIN  
+ ------------------------------------------------------------------------------ 
+ Position to                        S=Open  O=Add to an order                   
+ A  SKU       DESCRIPTION                 CAT   QTY    RORD  PRICE      VALUE   
+    ACC-0004  BIRD CAGE LARGE FLIGHT      ACCS      4     3     129.00    516.00
+    ACC-0005  AQUARIUM 60L WITH LID       ACCS      7     5      89.99    629.93
+    ACC-0006  AQUARIUM FILTER 400LPH      ACCS     19    10      27.99    531.81
+    ACC-0007  HAMSTER EXERCISE WHEEL      ACCS     33    15       8.99    296.67
+    ACC-0008  GROOMING KIT 7 PIECE        ACCS     11     8      32.50    357.50
+    ACC-0009  ORTHOPAEDIC DOG BED L       ACCS      6     6      54.95    329.70
+    ACC-0010  VIVARIUM 90CM WOODEN        ACCS      2     2     185.00    370.00
+    MED-0001  FLEA SPOT-ON DOG 4 PACK     MEDS     54    20      22.95  1,239.30
+    MED-0002  FLEA SPOT-ON CAT 4 PACK     MEDS     49    20      20.95  1,026.55
+    MED-0003  WORMING TABLETS 6 PACK      MEDS     37    15      17.99    665.63
+    MED-0004  EAR CLEANER 100ML           MEDS     12    12       9.49    113.88
+    MED-0005  REPTILE VITAMIN DUST 50G    MEDS      8    10      11.99     95.92
+    MED-0006  AQUARIUM WATER CONDITIONER  MEDS     25    12      10.99    274.75
+ Showing 24 to 36 of 36 stock lines. PF7 back, PF8 forward.                     
+ ------------------------------------------------------------------------------ 
+ Bottom of list. 36 entries.                                                    
+ Command ===>                                                                   
+ PF1=Help PF3=Menu PF6=Reorder report PF7=Back PF8=Forward PF12=Menu            
+ MODEL 2 (24x80)  BUFFER DEFAULT 24x80  IBM-3279-2-E  Type HELP for commands    

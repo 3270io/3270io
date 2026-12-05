@@ -1,27 +1,33 @@
-import { ArrowCounterClockwise, Check, Copy, Play } from "@phosphor-icons/react"
+import { ArrowCounterClockwise, Check, Copy, Keyboard, Play } from "@phosphor-icons/react"
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 import { flushSync } from "react-dom"
 import {
   COLS,
-  EMPTY,
   INITIAL,
-  INPUT_FIELDS,
   OPENING_STEPS,
   ROWS,
+  connect,
+  cursorOf,
   grid,
+  inputs,
   replay,
+  screenId,
+  shown,
   stepsFor,
   submit,
   workflowJson,
   type Aid,
   type AppState,
   type Cell,
-  type FieldName,
+  type Color,
   type Step,
   type Values,
 } from "@/lib/sample-session"
+import { LogoMark } from "./Logo"
 
 const WORKERS = 25
+const HOST = "sampleapp:petstore:3270"
+const PF_KEYS = Array.from({ length: 12 }, (_, i) => i + 1)
 
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
@@ -36,29 +42,25 @@ function transition(update: () => void) {
 
 /* --- Rendering the grid --------------------------------------------------- */
 
-/** One row as runs of same-attribute text, so a row is a single line of
+/** One row as runs of same-colour text, so a row is a single line of
  *  monospaced spans and every cell lands on its column. */
 function Row({ cells }: { cells: Cell[] }) {
-  const runs: { kind: Cell["kind"]; text: string }[] = []
+  const runs: { color: Color; text: string }[] = []
   for (const cell of cells) {
     // Input cells are drawn by the <input> laid over them.
-    const kind = cell.kind === "input" ? null : cell.kind
-    const ch = cell.kind === "input" ? " " : cell.ch
+    const ch = cell.input ? " " : cell.ch
     const last = runs[runs.length - 1]
-    if (last && last.kind === kind) last.text += ch
-    else runs.push({ kind, text: ch })
+    if (last && (last.color === cell.color || !ch.trim())) last.text += ch
+    else runs.push({ color: cell.color, text: ch })
   }
   return (
     <div className="scr-row">
-      {runs.map((run, index) =>
-        run.kind ? (
-          <span key={index} className={`k-${run.kind}`}>
-            {run.text}
-          </span>
-        ) : (
-          run.text
-        ),
-      )}
+      {runs.map((run, index) => (
+        // The banner's date can differ from the prerendered one; see `hydrated`.
+        <span key={index} className={`c-${run.color}`} suppressHydrationWarning>
+          {run.text}
+        </span>
+      ))}
     </div>
   )
 }
@@ -102,17 +104,12 @@ function schedule(frameCount: number): Worker[] {
   })
 }
 
+const COLORS: Color[] = ["blue", "red", "pink", "green", "turquoise", "yellow", "white"]
+
 function readPalette(node: HTMLElement) {
   const style = getComputedStyle(node)
-  const v = (name: string) => style.getPropertyValue(name).trim()
-  return {
-    prot: v("--text-2"),
-    bright: v("--text"),
-    error: v("--danger"),
-    reverse: v("--info"),
-    input: v("--accent"),
-    line: v("--line-strong"),
-  }
+  const palette = Object.fromEntries(COLORS.map((c) => [c, style.getPropertyValue(`--t-${c}`).trim()]))
+  return { ...palette, line: style.getPropertyValue("--line-strong").trim() } as Record<Color | "line", string>
 }
 
 function draw(canvas: HTMLCanvasElement, cells: Cell[][], palette: ReturnType<typeof readPalette>) {
@@ -123,12 +120,12 @@ function draw(canvas: HTMLCanvasElement, cells: Cell[][], palette: ReturnType<ty
   ctx.clearRect(0, 0, canvas.width, canvas.height)
   cells.forEach((row, r) =>
     row.forEach((cell, c) => {
-      if (cell.kind === "input") {
+      if (cell.underscore) {
         ctx.fillStyle = palette.line
         ctx.fillRect(c * sx, (r + 1) * sy - Math.max(1, sy * 0.18), sx, Math.max(1, sy * 0.18))
       }
-      if (cell.ch === " " || !cell.kind) return
-      ctx.fillStyle = palette[cell.kind]
+      if (cell.ch === " ") return
+      ctx.fillStyle = palette[cell.color]
       ctx.fillRect(c * sx, r * sy + sy * 0.2, sx * 0.82, sy * 0.6)
     }),
   )
@@ -152,15 +149,15 @@ function Replay({ steps, onExit }: { steps: Step[]; onExit: () => void }) {
       canvas.width = Math.round(canvas.clientWidth * dpr)
       canvas.height = Math.round(canvas.clientHeight * dpr)
     }
-    const shown = workers.map(() => -1)
+    const shownFrame = workers.map(() => -1)
     const paint = (elapsed: number) => {
       let complete = 0
       workers.forEach((worker, index) => {
         let frame = -1
         while (frame + 1 < worker.times.length && worker.times[frame + 1] <= elapsed) frame++
         if (frame === worker.times.length - 1) complete++
-        if (frame !== shown[index] && frame >= 0) {
-          shown[index] = frame
+        if (frame !== shownFrame[index] && frame >= 0) {
+          shownFrame[index] = frame
           const canvas = canvases.current[index]
           if (canvas) {
             draw(canvas, frames[frame].cells, palette)
@@ -229,33 +226,60 @@ function Replay({ steps, onExit }: { steps: Step[]; onExit: () => void }) {
         </p>
         <button type="button" className="btn sm" onClick={onExit}>
           <ArrowCounterClockwise size={15} weight="bold" />
-          Back to the screen
+          Back to the terminal
         </button>
       </div>
     </div>
   )
 }
 
-/* --- The live screen ------------------------------------------------------ */
+/* --- The live terminal ---------------------------------------------------- */
+
+/** A field's name for a screen reader: the prompt the host drew to its left. */
+function labelFor(cells: Cell[][], row: number, col: number) {
+  const prompt = cells[row]
+    .slice(0, col)
+    .map((c) => c.ch)
+    .join("")
+    .replace(/[.:=>]+/g, " ")
+    .trim()
+    .split(/\s{2,}/)
+    .pop()
+  return prompt || `Line action, row ${row + 1}`
+}
+
+const keyOf = (event: KeyboardEvent): Aid | null => {
+  if (event.key === "Enter") return "enter"
+  if (event.key === "Escape") return "clear"
+  const pf = /^F([1-9]|1[0-2])$/.exec(event.key)
+  return pf && !event.altKey && !event.ctrlKey && !event.metaKey ? (`pf${Number(pf[1]) + (event.shiftKey ? 12 : 0)}` as Aid) : null
+}
 
 export function TrySession() {
   const [app, setApp] = useState<AppState>(INITIAL)
-  const [typed, setTyped] = useState<Values>({ ...EMPTY })
+  const [typed, setTyped] = useState<Values>(() => shown(INITIAL))
   const [steps, setSteps] = useState<Step[]>(OPENING_STEPS)
   const [freshFrom, setFreshFrom] = useState(OPENING_STEPS.length)
   const [locked, setLocked] = useState(false)
-  const [cursor, setCursor] = useState({ row: 5, col: 21 })
+  const [cursor, setCursor] = useState(() => cursorOf(INITIAL))
   const [mode, setMode] = useState<"live" | "replay">("live")
+  const [keypad, setKeypad] = useState(true)
   const [copied, setCopied] = useState(false)
   const [announce, setAnnounce] = useState("")
+  // The prerendered page carries the build's date in the banner; redraw the
+  // rows once in the browser so the screen shows today's.
+  const [hydrated, setHydrated] = useState(false)
+  useEffect(() => setHydrated(true), [])
 
   const root = useRef<HTMLDivElement>(null)
   const screen = useRef<HTMLDivElement>(null)
-  const inputs = useRef<Partial<Record<FieldName, HTMLInputElement | null>>>({})
+  const fieldRefs = useRef<Record<string, HTMLInputElement | null>>({})
   const list = useRef<HTMLOListElement>(null)
   const pending = useRef<number | undefined>(undefined)
 
   const cells = useMemo(() => grid(app, typed), [app, typed])
+  const fields = useMemo(() => inputs(app), [app])
+  const closed = app.page === "closed"
 
   useEffect(() => {
     // Scroll the list itself, never the page: scrollIntoView would drag the
@@ -264,14 +288,21 @@ export function TrySession() {
     if (el) el.scrollTop = el.scrollHeight
   }, [steps])
 
-  const trackCursor = (name: FieldName, input: HTMLInputElement) => {
-    const field = INPUT_FIELDS.find((f) => f.name === name)!
-    setCursor({ row: field.row + 1, col: field.col + 1 + (input.selectionStart ?? 0) })
+  /** Focus the field under the host's cursor, or the first one on the screen. */
+  const focusCursor = (state: AppState) => {
+    const at = cursorOf(state)
+    const target =
+      inputs(state).find((f) => f.row === at.row && at.col >= f.col && at.col < f.col + f.width) ?? inputs(state)[0]
+    if (target) fieldRefs.current[target.name]?.focus()
+    else screen.current?.focus()
   }
+
+  const trackCursor = (row: number, col: number, input: HTMLInputElement) =>
+    setCursor({ row, col: col + (input.selectionStart ?? 0) })
 
   const aid = useCallback(
     (key: Aid) => {
-      if (locked || app.screen === "closed") return
+      if (locked || app.page === "closed") return
       const hadFocus = root.current?.contains(document.activeElement) ?? false
       const after = submit(app, key, typed)
       const added = stepsFor(app, key, typed, after)
@@ -283,24 +314,11 @@ export function TrySession() {
           setFreshFrom(steps.length)
           setSteps((current) => [...current, ...added])
           setApp(after)
-          setTyped({ ...after.values })
+          setTyped(shown(after))
+          setCursor(cursorOf(after))
           setLocked(false)
-          setAnnounce(
-            after.screen === "closed"
-              ? "Disconnected."
-              : after.screen === "result"
-                ? "Thank you for submitting your name."
-                : after.error || "Sign-on screen.",
-          )
-          if (!hadFocus) return
-          requestAnimationFrame(() => {
-            if (after.screen === "signon") {
-              const target = INPUT_FIELDS.find((f) => !after.values[f.name].trim()) ?? INPUT_FIELDS[0]
-              inputs.current[target.name]?.focus()
-            } else {
-              screen.current?.focus()
-            }
-          })
+          setAnnounce(after.page === "closed" ? "Disconnected." : `${screenId(after.page)}. ${after.msg}`)
+          if (hadFocus) requestAnimationFrame(() => focusCursor(after))
         },
         reducedMotion() ? 0 : 240,
       )
@@ -311,30 +329,36 @@ export function TrySession() {
   const onKey = (event: KeyboardEvent) => {
     // A button inside the screen (Reconnect) keeps its own Enter.
     if (event.target instanceof HTMLButtonElement) return
-    if (event.key === "Enter") {
-      event.preventDefault()
-      aid("enter")
-    } else if (event.key === "F3") {
-      event.preventDefault()
-      aid("pf3")
+    const key = keyOf(event)
+    if (!key) {
+      // Typing with the screen focused but no field goes where the cursor is, as on a terminal.
+      if (event.target === screen.current && event.key.length === 1 && !event.ctrlKey && !event.metaKey) focusCursor(app)
+      return
     }
+    event.preventDefault()
+    aid(key)
   }
 
   const reconnect = () => {
+    const state = connect()
     setFreshFrom(steps.length)
     setSteps((current) => [...current, ...OPENING_STEPS])
-    setApp(INITIAL)
-    setTyped({ ...EMPTY })
-    setAnnounce("Connected. Sign-on screen.")
+    setApp(state)
+    setTyped(shown(state))
+    setCursor(cursorOf(state))
+    setAnnounce("Connected. PET010, sign on.")
+    requestAnimationFrame(() => focusCursor(state))
   }
 
   const reset = () => {
-    // A submission still in flight belongs to the recording being discarded.
+    // A key still in flight belongs to the recording being discarded.
     window.clearTimeout(pending.current)
     pending.current = undefined
+    const state = connect()
     setLocked(false)
-    setApp(INITIAL)
-    setTyped({ ...EMPTY })
+    setApp(state)
+    setTyped(shown(state))
+    setCursor(cursorOf(state))
     setSteps(OPENING_STEPS)
     setFreshFrom(OPENING_STEPS.length)
   }
@@ -349,17 +373,39 @@ export function TrySession() {
     }
   }
 
-  const recorded = steps.some((step) => step.Type === "PressEnter")
-  const status =
-    app.screen === "closed" ? "Not connected" : locked ? "X SYSTEM" : app.error ? "Input error" : ""
+  const recorded = steps.some((step) => step.Type.startsWith("Press"))
+  const indicator = closed ? "" : locked ? "X SYSTEM" : app.msgErr ? "X -f" : ""
 
   return (
     <div ref={root} className="session" aria-labelledby="try-title">
-      <div className="session-main panel">
-        <div className="panel-head">
-          <span className={`dot ${app.screen === "closed" ? "" : "live"}`} />
-          <h2 id="try-title" className="session-title">
-            Try it: the bundled sample application
+      <div className="session-main panel tw">
+        {/* 3270Web's title bar: product, the host this tab is on, and the keypad toggle. */}
+        <div className="tw-bar">
+          <span className="tw-brand">
+            <LogoMark variant="3270Web" size={22} />
+            3270Web
+          </span>
+          <span className="tw-host num" title="The bundled pet store, as 3270Web names it">
+            {HOST}
+          </span>
+          <span className="tw-rec" data-on={!closed}>
+            <span className="dot live" />
+            Recording
+          </span>
+          <button
+            type="button"
+            className="tw-icon"
+            aria-pressed={keypad}
+            onClick={() => setKeypad((on) => !on)}
+            title={keypad ? "Hide keypad" : "Show keypad"}
+          >
+            <Keyboard size={17} weight="bold" />
+            <span className="visually-hidden">Keypad</span>
+          </button>
+        </div>
+        <div className="tw-tabs">
+          <h2 id="try-title" className="tw-tab">
+            Pet Store - Retail &amp; Back Office
           </h2>
           <span className="session-meta">simulated in your browser</span>
         </div>
@@ -367,79 +413,112 @@ export function TrySession() {
         {mode === "live" ? (
           <>
             <div className="scr-scroll">
-              <div
-                ref={screen}
-                className="scr"
-                tabIndex={-1}
-                onKeyDown={onKey}
-                data-locked={locked}
-                style={{ viewTransitionName: "session-screen" }}
-                onMouseDown={(event) => {
-                  if (event.target !== event.currentTarget || app.screen !== "signon") return
-                  event.preventDefault()
-                  const target = INPUT_FIELDS.find((f) => !typed[f.name]) ?? INPUT_FIELDS[0]
-                  inputs.current[target.name]?.focus()
-                }}
-              >
-                {cells.map((row, index) => (
-                  <Row key={index} cells={row} />
+              <div className="tw-screen">
+                <div
+                  ref={screen}
+                  className="scr"
+                  tabIndex={-1}
+                  onKeyDown={onKey}
+                  data-locked={locked}
+                  style={{ viewTransitionName: "session-screen" }}
+                  onMouseDown={(event) => {
+                    // A click on the screen, not on a field, puts you back in the field under the cursor.
+                    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLButtonElement || closed) return
+                    event.preventDefault()
+                    focusCursor(app)
+                  }}
+                >
+                  {cells.map((row, index) => (
+                    <Row key={`${hydrated}-${index}`} cells={row} />
+                  ))}
+
+                  {fields.map((field) => (
+                    <input
+                      key={`${app.page}-${field.name}`}
+                      ref={(node) => void (fieldRefs.current[field.name] = node)}
+                      className={`scr-field c-${cells[field.row][field.col]?.color ?? "green"}${field.underscore ? " u" : ""}`}
+                      style={{
+                        top: `calc(${field.row} * var(--scr-lh))`,
+                        left: `${field.col}ch`,
+                        width: `${field.width}ch`,
+                      }}
+                      type={field.hidden ? "password" : "text"}
+                      inputMode={field.numeric ? "numeric" : undefined}
+                      aria-label={labelFor(cells, field.row, field.col)}
+                      maxLength={field.width}
+                      value={typed[field.name] ?? ""}
+                      readOnly={locked}
+                      autoComplete="off"
+                      autoCapitalize="characters"
+                      spellCheck={false}
+                      enterKeyHint="send"
+                      onChange={(event) => {
+                        const next = field.numeric ? event.target.value.replace(/\D/g, "") : event.target.value
+                        setTyped((current) => ({ ...current, [field.name]: next }))
+                      }}
+                      onKeyUp={(event) => trackCursor(field.row, field.col, event.currentTarget)}
+                      onFocus={(event) => trackCursor(field.row, field.col, event.currentTarget)}
+                      onClick={(event) => trackCursor(field.row, field.col, event.currentTarget)}
+                    />
+                  ))}
+
+                  {closed ? (
+                    <div className="scr-closed">
+                      <p>Session ended with PF3 on the sign-on screen, and recorded as a Disconnect step.</p>
+                      <button type="button" className="btn sm" onClick={reconnect}>
+                        Reconnect
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
+
+                {/* The operator information area, laid out as 3270Web draws it. */}
+                <div className="oia" aria-hidden="true">
+                  <span className="oia-seg oia-ready">{closed ? "" : "4-A"}</span>
+                  <span className={`oia-seg oia-ind ${indicator ? "warn" : ""}`}>{indicator}</span>
+                  <span className="oia-spacer" />
+                  <span className="oia-seg">
+                    MODEL <b>2</b>
+                  </span>
+                  <span className="oia-seg">
+                    SIZE <b>24x80</b>
+                  </span>
+                  <span className="oia-seg">
+                    CURSOR{" "}
+                    <b className="num">
+                      {cursor.row + 1},{cursor.col + 1}
+                    </b>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {keypad ? (
+              <div className="keypad" role="group" aria-label="3270 keypad">
+                <button type="button" className="key key-enter" onClick={() => aid("enter")} disabled={locked || closed}>
+                  Enter<small>Enter</small>
+                </button>
+                <button type="button" className="key" onClick={() => aid("clear")} disabled={locked || closed}>
+                  Clear<small>Esc</small>
+                </button>
+                {PF_KEYS.map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    className="key"
+                    onClick={() => aid(`pf${n}`)}
+                    disabled={locked || closed}
+                  >
+                    PF{n}
+                    <small>F{n}</small>
+                  </button>
                 ))}
-
-                {app.screen === "signon"
-                  ? INPUT_FIELDS.map((field) => (
-                      <input
-                        key={field.name}
-                        ref={(node) => void (inputs.current[field.name] = node)}
-                        className="scr-field"
-                        style={{ top: `calc(${field.row} * var(--scr-lh))`, left: `${field.col}ch`, width: `${field.length}ch` }}
-                        type={field.hidden ? "password" : "text"}
-                        aria-label={field.label}
-                        maxLength={field.length}
-                        value={typed[field.name]}
-                        readOnly={locked}
-                        autoComplete="off"
-                        autoCapitalize="off"
-                        spellCheck={false}
-                        enterKeyHint="send"
-                        onChange={(event) => setTyped((current) => ({ ...current, [field.name]: event.target.value }))}
-                        onKeyUp={(event) => trackCursor(field.name, event.currentTarget)}
-                        onFocus={(event) => trackCursor(field.name, event.currentTarget)}
-                        onClick={(event) => trackCursor(field.name, event.currentTarget)}
-                      />
-                    ))
-                  : null}
-
-                {app.screen === "closed" ? (
-                  <div className="scr-closed">
-                    <p>Session ended with PF3, and recorded as a Disconnect step.</p>
-                    <button type="button" className="btn sm" onClick={reconnect}>
-                      Reconnect
-                    </button>
-                  </div>
-                ) : null}
               </div>
-
-              {/* The operator information area: the status line under every 3270 screen. */}
-              <div className="oia" aria-hidden="true">
-                <span className="oia-box">4</span>
-                <span>{app.screen === "closed" ? " " : "A"}</span>
-                <span className="oia-host">localhost:3270</span>
-                <span className={`oia-status ${locked || app.error ? "warn" : ""}`}>{status}</span>
-                <span className="oia-pos num">
-                  {String(cursor.row).padStart(3, "0")}/{String(cursor.col).padStart(3, "0")}
-                </span>
-              </div>
-            </div>
-
-            <div className="pfbar" role="group" aria-label="Function keys">
-              <button type="button" className="pfkey" onClick={() => aid("enter")} disabled={locked || app.screen === "closed"}>
-                <kbd>Enter</kbd> Submit
-              </button>
-              <button type="button" className="pfkey" onClick={() => aid("pf3")} disabled={locked || app.screen === "closed"}>
-                <kbd>PF3</kbd> Exit
-              </button>
-              <span className="pfbar-hint">Type in the fields. Tab moves between them; Enter sends; F3 is PF3.</span>
-            </div>
+            ) : null}
+            <p className="tw-hint">
+              Sign on as <b>ADMIN</b> / <b>ADMIN</b>, type <b>2</b> for the stock catalogue, then <b>S</b> beside an
+              item. Tab moves between fields; F1&ndash;F12 are the PF keys.
+            </p>
           </>
         ) : (
           <Replay
@@ -495,7 +574,7 @@ export function TrySession() {
             className="btn primary"
             disabled={!recorded}
             onClick={() => transition(() => setMode("replay"))}
-            title={recorded ? undefined : "Submit the screen once first"}
+            title={recorded ? undefined : "Press a key on the terminal first"}
           >
             <Play size={15} weight="fill" />
             Replay ×{WORKERS}
@@ -510,9 +589,15 @@ export function TrySession() {
           </button>
         </div>
         <p className="session-foot">
-          {recorded
-            ? "This file runs as-is: start the sample with 3270connect -runApp 1, then replay it with 3270connect -config workflow.json -headless."
-            : "Fill in a name and press Enter. Each key you send becomes a step."}{" "}
+          {recorded ? (
+            <>
+              This file runs as-is against the real pet store: serve it with{" "}
+              <code>3270Web sampleapp --app petstore:3270</code>, then replay with{" "}
+              <code>3270connect -config workflow.json -headless</code>.
+            </>
+          ) : (
+            "Every key you send becomes a step, followed by a check on the screen the host answers with."
+          )}{" "}
           Passwords are recorded as a <code>{"{{password}}"}</code> placeholder for an injection file.
         </p>
       </aside>
