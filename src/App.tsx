@@ -7,7 +7,6 @@ import { Hero } from "@/components/site/Hero"
 import { Launch } from "@/components/site/Launch"
 import { Pipeline } from "@/components/site/Pipeline"
 import { Products } from "@/components/site/Products"
-import { Showcase } from "@/components/site/Showcase"
 import { SiteFooter } from "@/components/site/SiteFooter"
 import { SiteNav } from "@/components/site/SiteNav"
 import { Videos } from "@/components/site/Videos"
@@ -33,11 +32,10 @@ function App() {
 
       <main id="main">
         <Hero />
-        <Videos />
-        <Products onOpenGallery={openGallery} />
         <Pipeline />
+        <Products onOpenGallery={openGallery} />
+        <Videos />
         <Capabilities />
-        <Showcase onOpen={openGallery} />
         <Guides />
         <Launch />
       </main>

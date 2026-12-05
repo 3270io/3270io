@@ -1,7 +1,6 @@
 import { ArrowUpRight } from "@phosphor-icons/react"
 import { showcaseVideos } from "@/lib/site-data"
 import { ProductMark } from "./Logo"
-import { Reveal } from "./Reveal"
 import { SectionHead } from "./SectionHead"
 
 /**
@@ -18,21 +17,17 @@ export function Videos() {
     <section className="section" id="videos">
       <div className="shell">
         <SectionHead
-          eyebrow="Showcase"
           title="Watch them work"
           lede="One tour per product, recorded from live sessions against the bundled sample applications — nothing is mocked. The longer walk-throughs live in each project's documentation."
         />
 
         <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 lg:grid-cols-2">
-          {showcaseVideos.map((video, index) => (
-            <Reveal key={video.src} delay={index * 80}>
+          {showcaseVideos.map((video) => (
+            <div key={video.src}>
               <figure className="h-full">
                 <div className="shot">
                   <span className="shot-bar">
-                    <i />
-                    <i />
-                    <i />
-                    <span className="mono ml-auto flex items-center gap-1.5 text-[0.65rem] tracking-[0.12em] uppercase text-[var(--text-2)]">
+                    <span className="mono flex items-center gap-1.5 text-[0.75rem] tracking-[0.06em] uppercase text-[var(--text-2)]">
                       <ProductMark product={video.product} size={13} className="flex-none" />
                       {video.product}
                     </span>
@@ -66,7 +61,7 @@ export function Videos() {
                   </a>
                 </figcaption>
               </figure>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>

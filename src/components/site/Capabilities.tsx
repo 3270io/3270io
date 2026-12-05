@@ -1,21 +1,31 @@
 import { capabilities } from "@/lib/site-data"
 import { DataIcon } from "./icons"
-import { Reveal } from "./Reveal"
 import { SectionHead } from "./SectionHead"
+
+// The six that tell the story; the rest sit in one collapsed list below them.
+const FEATURED = new Set([
+  "Drive it from your AI client",
+  "Everyone signs in to their own mainframes",
+  "Chaos exploration",
+  "Concurrency that ramps cleanly",
+  "Prometheus metrics",
+  "Hardened by default",
+])
+const featured = capabilities.filter((c) => FEATURED.has(c.title))
+const more = capabilities.filter((c) => !FEATURED.has(c.title))
 
 export function Capabilities() {
   return (
     <section className="section" id="capabilities">
       <div className="shell">
         <SectionHead
-          eyebrow="Capabilities"
           title="Everything a 3270 estate needs, without a licence server"
           lede="Conversational control, automated discovery, load generation and first-class telemetry — all of it open source, all of it self-hosted."
         />
 
         <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {capabilities.map((capability, index) => (
-            <Reveal key={capability.title} delay={(index % 3) * 70}>
+          {featured.map((capability) => (
+            <div key={capability.title}>
               <article className="panel interactive h-full p-6">
                 <div className="flex items-start justify-between gap-3">
                   <span
@@ -44,9 +54,23 @@ export function Capabilities() {
                   ))}
                 </div>
               </article>
-            </Reveal>
+            </div>
           ))}
         </div>
+
+        <details className="more mt-8">
+          <summary className="btn w-fit cursor-pointer list-none">{more.length} more capabilities</summary>
+          <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+            {more.map((capability) => (
+              <li key={capability.title}>
+                <p className="font-medium text-[var(--text)]">
+                  {capability.title} <span className="label ml-1">{capability.tag}</span>
+                </p>
+                <p className="mt-1 text-[0.875rem] leading-relaxed text-[var(--text-2)]">{capability.body}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </section>
   )

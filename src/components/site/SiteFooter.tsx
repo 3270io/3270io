@@ -74,7 +74,7 @@ export function SiteFooter() {
 
           {COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title}>
-              <h2 className="eyebrow">{column.title}</h2>
+              <p className="label">{column.title}</p>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
@@ -97,10 +97,10 @@ export function SiteFooter() {
         <hr className="rule my-10" />
 
         <section className="panel p-5 md:p-6" aria-labelledby="acknowledgements">
-          <h2 id="acknowledgements" className="eyebrow">
+          <h2 id="acknowledgements" className="label">
             Acknowledgements
           </h2>
-          <p className="mt-3 max-w-3xl text-[0.86rem] leading-relaxed text-[var(--text-2)]">
+          <p className="mt-3 max-w-[60ch] text-[0.875rem] leading-relaxed text-[var(--text-2)]">
             Neither 3270Connect nor 3270Web speaks TN3270 itself. Both run{" "}
             <FootnoteLink href="https://x3270.miraheze.org/wiki/Main_Page">s3270</FootnoteLink>, the
             scripting member of the x3270 family of 3270 terminal emulators, as a separate process.
@@ -108,7 +108,7 @@ export function SiteFooter() {
             — by Paul Mattes and the x3270 contributors, given away for anyone to build on. Our
             thanks to them.
           </p>
-          <p className="mt-3 max-w-3xl text-[0.8rem] leading-relaxed text-[var(--text-3)]">
+          <p className="mt-3 max-w-[60ch] text-[0.8125rem] leading-relaxed text-[var(--text-3)]">
             s3270 is distributed under a{" "}
             <FootnoteLink href="https://github.com/pmattes/x3270/blob/master/LICENSE.md">
               BSD 3-Clause licence
@@ -127,10 +127,10 @@ export function SiteFooter() {
         </section>
 
         <div className="mt-10 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <p className="mono text-[0.7rem] tracking-[0.1em] uppercase text-[var(--text-3)]">
+          <p className="mono text-[0.75rem] tracking-[0.06em] uppercase text-[var(--text-3)]">
             © {new Date().getFullYear()} 3270.io · 3270Connect {facts["3270Connect"].licence} · 3270Web {facts["3270Web"].licence}
           </p>
-          <p className="mono text-[0.7rem] tracking-[0.1em] text-[var(--text-3)]">
+          <p className="mono text-[0.75rem] text-[var(--text-3)]">
             “Where there’s legacy code, there’s opportunity.”
           </p>
         </div>
