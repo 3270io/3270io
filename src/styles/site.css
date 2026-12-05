@@ -903,3 +903,104 @@ html:not([data-theme='daylight']) .scr { text-shadow: 0 0 0.35em color-mix(in sr
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ==========================================================================
+   11. Same keys: the hero stage and the value ledger
+
+   A 3270 screen with the agent's transcript beside it, then what that is
+   worth, as ruled rows rather than cards. The screen is authored sample data
+   in the terminal's own face; its size is a container unit so 80 columns
+   always fit the panel.
+   ========================================================================== */
+
+.samekeys { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 1100px) { .samekeys { grid-template-columns: minmax(0, 1fr) 380px; } }
+.samekeys .panel { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.samekeys .panel > div:first-of-type { container-type: inline-size; }
+
+.tn-mock {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: #020a07;
+  color: #39e58c;
+  font-family: var(--font-3270);
+  font-size: clamp(7px, 2.55cqw, 17px);
+}
+.tn-mock pre { margin: 0; padding: 1.1em 1.3em; font: inherit; line-height: 1.32; white-space: pre; }
+.tn-mock .w { color: #e9fff5; }
+.tn-mock .y { color: #ffe27a; }
+.tn-mock .t { color: #63e6ff; }
+.tn-mock .b { color: #7aa2ff; }
+.tn-mock .r { color: #ff7f8f; }
+.tn-mock .in { background: rgba(78, 255, 176, 0.12); box-shadow: inset 0 -1px 0 #39e58c; color: #e9fff5; }
+.tn-mock .cur { background: #7dffc0; animation: caret-blink 1.1s steps(1) infinite; }
+.tn-oia {
+  display: flex;
+  gap: 1.3em;
+  padding: 0.45em 1.3em;
+  border-top: 1px solid rgba(78, 255, 176, 0.22);
+  color: #5fbf93;
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+}
+.tn-oia b { color: #7dffc0; font-weight: 400; }
+
+.agent { display: flex; flex-direction: column; gap: 12px; padding: 18px; font-size: var(--fs-body-sm); }
+.agent p { margin: 0; }
+.agent .you {
+  align-self: flex-end;
+  max-width: 92%;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px 14px 4px 14px;
+  background: var(--accent-soft);
+}
+.agent .tool {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: 1.5;
+}
+.agent .tool.held { border-color: var(--line-strong); }
+.agent .tool i { color: var(--accent); font-style: normal; }
+.agent .tool em { color: var(--text-3); font-style: normal; }
+.agent .ans { line-height: 1.55; }
+.agent .ans b { color: var(--accent); font-weight: 600; }
+
+.route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 0;
+  padding: 14px 20px;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+}
+.route b { color: var(--text); font-weight: 600; }
+.route [aria-hidden] { color: var(--accent); }
+
+.ledger { margin-bottom: 0; border-top: 1px solid var(--line-strong); }
+.ledger > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 40px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+@media (min-width: 800px) { .ledger > div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.ledger dt { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; }
+.ledger dd { margin: 0; max-width: 60ch; color: var(--text-2); }
+@media (max-width: 640px) { .route { justify-content: flex-start; } }
