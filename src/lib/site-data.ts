@@ -138,9 +138,9 @@ export const products: Product[] = [
   },
   {
     id: "3270Connect",
-    tagline: "Automation, load and observability",
+    tagline: "Recordable volume and performance testing",
     summary:
-      "Scripted 3270 workflows that replay human online integration with configurable concurrency — as a CLI, an API server, and a live operations console served straight from the binary.",
+      "Replay a recorded 3270 session as a crowd of virtual users, each pausing like a person and starting when you say. No licence counts them. Runs as a CLI, an API server, and a live operations console served straight from the binary.",
     docsUrl: "https://3270connect.3270.io",
     githubUrl: "https://github.com/3270io/3270Connect",
     pillars: [
@@ -148,7 +148,8 @@ export const products: Product[] = [
         title: "Run",
         points: [
           "Declarative workflow JSON — connect, fill, check, capture, disconnect",
-          "Concurrent execution with runtime windows, grace periods and per-workflow timeouts",
+          "As many virtual users as your hardware runs, with runtime windows, grace periods and per-workflow timeouts",
+          "Human pacing: randomised think-time on every step, and ramp-up in batches so users arrive in waves",
           "Headless mode for CI/CD, plus verbose and failure-only diagnostics",
         ],
       },

@@ -9,6 +9,7 @@ import { Pipeline } from "@/components/site/Pipeline"
 import { Products } from "@/components/site/Products"
 import { SiteFooter } from "@/components/site/SiteFooter"
 import { SiteNav } from "@/components/site/SiteNav"
+import { Value } from "@/components/site/Value"
 import { Videos } from "@/components/site/Videos"
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
 
       <main id="main">
         <Hero />
+        <Value />
         <Pipeline />
         <Products onOpenGallery={openGallery} />
         <Videos />
